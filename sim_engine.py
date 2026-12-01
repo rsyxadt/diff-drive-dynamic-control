@@ -116,10 +116,27 @@ def get_reference(t: float, cfg: SimConfig) -> Tuple[float, float, float, float,
     return float(x), float(y), float(theta), path_speed, float(omega)
 
 
+def _trapz(y: np.ndarray, t: np.ndarray) -> float:
+    """Integral metode trapesium tanpa bergantung pada API NumPy tertentu."""
+    y = np.asarray(y, dtype=float)
+    t = np.asarray(t, dtype=float)
+    if y.size != t.size:
+        raise ValueError("Panjang data y dan waktu t harus sama.")
+    if y.size < 2:
+        return 0.0
+    return float(np.sum(0.5 * (y[:-1] + y[1:]) * np.diff(t)))
+
+
 def _cumtrapz(y: np.ndarray, t: np.ndarray) -> np.ndarray:
-    if len(y) < 2:
+    """Integral kumulatif metode trapesium; hasil memiliki panjang sama."""
+    y = np.asarray(y, dtype=float)
+    t = np.asarray(t, dtype=float)
+    if y.size != t.size:
+        raise ValueError("Panjang data y dan waktu t harus sama.")
+    if y.size < 2:
         return np.zeros_like(y, dtype=float)
-    return np.concatenate(([0.0], np.cumsum(0.5 * (y[:-1] + y[1:]) * np.diff(t))))
+    increments = 0.5 * (y[:-1] + y[1:]) * np.diff(t)
+    return np.concatenate(([0.0], np.cumsum(increments)))
 
 
 def run_simulation(robot: RobotParams, ctrl: ControlParams, cfg: SimConfig) -> Dict[str, Any]:
@@ -254,10 +271,10 @@ def run_simulation(robot: RobotParams, ctrl: ControlParams, cfg: SimConfig) -> D
         "max_theta_deg": float(np.rad2deg(np.max(np.abs(e_theta)))),
         "rmse_wR_rads": float(np.sqrt(np.mean(e_wR**2))),
         "rmse_wL_rads": float(np.sqrt(np.mean(e_wL**2))),
-        "ise_pos": float(np.trapezoid(e_pos**2, t)),
-        "ise_theta": float(np.trapezoid(e_theta**2, t)),
-        "iae_pos": float(np.trapezoid(np.abs(e_pos), t)),
-        "iae_theta": float(np.trapezoid(np.abs(e_theta), t)),
+        "ise_pos": float(_trapz(e_pos**2, t)),
+        "ise_theta": float(_trapz(e_theta**2, t)),
+        "iae_pos": float(_trapz(np.abs(e_pos), t)),
+        "iae_theta": float(_trapz(np.abs(e_theta), t)),
         "settling_time_pos_s": settling,
         "peak_current_A": float(max(np.max(np.abs(hist["iR"])), np.max(np.abs(hist["iL"])))),
         "peak_torque_Nm": float(max(np.max(np.abs(hist["tauR"])), np.max(np.abs(hist["tauL"])))),
