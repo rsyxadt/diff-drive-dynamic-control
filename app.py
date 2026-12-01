@@ -16,7 +16,7 @@ from sim_engine import RobotParams, ControlParams, SimConfig, run_simulation
 # PAGE CONFIG + STYLE
 # ---------------------------------------------------------------------
 st.set_page_config(
-    page_title="Differential Drive | Control Lab",
+    page_title="Differential Drive | Control Lab | Rasya, Hafiz, Jeffry",
     page_icon="🤖",
     layout="wide",
     initial_sidebar_state="expanded",
