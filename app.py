@@ -85,7 +85,7 @@ footer { visibility: hidden; }
 # ---------------------------------------------------------------------
 with st.sidebar:
     st.markdown("## 🤖 Control Lab")
-    st.caption("Differential-drive trajectory tracking")
+    st.caption("Differential-drive trajectory tracking | Rasya, Hafiz, Jeffry")
     st.divider()
 
     st.markdown("### 01 · Skenario lintasan")
