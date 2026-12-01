@@ -257,8 +257,8 @@ html_code = f"""
   </div>
 </div>
 <style>
-#robot-sim button,#robot-sim select{background:#19334e;color:#e5edf8;border:1px solid #36516d;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer}
-#robot-sim button:hover{background:#21496c}
+#robot-sim button,#robot-sim select{{background:#19334e;color:#e5edf8;border:1px solid #36516d;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer}}
+#robot-sim button:hover{{background:#21496c}}
 </style>
 <script>
 (() => {{
